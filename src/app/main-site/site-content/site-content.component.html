@@ -70,7 +70,8 @@
       </div>
 
       <div class="new-arrivals__btn">
-        <button class="new-arrivals__button" (click)="btnEventNew()">{{flagAllNewGoods ? "View Less" : "View All"}}</button>
+        <button class="new-arrivals__button" (click)="btnEventNew()" [appAnalyticsClick]="flagAllNewGoods ? 'view_less_new'
+        : 'view_all_new'">{{flagAllNewGoods ? "View Less" : "View All"}}</button>
       </div>
 
     </div>
@@ -105,7 +106,8 @@
       </div>
 
       <div class="new-arrivals__btn">
-        <button class="new-arrivals__button" (click)="btnEventTop()">{{flagAllTopGoods ? "View Less" : "View All"}}</button>
+        <button class="new-arrivals__button" (click)="btnEventTop()" [appAnalyticsClick]="flagAllTopGoods ? 'view_less_top'
+        : 'view_all_top'">{{flagAllTopGoods ? "View Less" : "View All"}}</button>
       </div>
 
     </div>

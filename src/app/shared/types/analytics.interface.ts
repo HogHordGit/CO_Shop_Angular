@@ -4,7 +4,9 @@ export type AnalyticsEventType =
   | 'product_view'
   |  'heartbeat'
   | 'page_duration'
-  | 'product_duration';
+  | 'product_duration'
+  | 'button_click'
+  | 'scroll_depth';
 
 export interface AnalyticsInterface {
   event_id: string;

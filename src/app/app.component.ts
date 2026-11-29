@@ -86,6 +86,7 @@ export class AppComponent implements OnInit {
 
       this.analyticsService.stopHeartbeat();
 
+      this.analyticsService.stopScrollTracking();
     });
   }
 
@@ -93,13 +94,18 @@ export class AppComponent implements OnInit {
 
     const pageUrl = url.split(/[?#]/)[0];
 
-    // Завершення моніторингу попередньої сторінки
     this.analyticsService.finishPageTracking();
 
-    // Реєстрація перегляду нової сторінки
     this.analyticsService.trackPageView(pageUrl);
 
-    // Початок вимірювання часу
     this.analyticsService.startPageTracking(pageUrl);
+
+    // Моніторинг глибини прокручування
+    this.ngZone.runOutsideAngular(() => {
+
+      this.analyticsService.startScrollTracking(
+        pageUrl
+      );
+    });
   }
 }

@@ -39,6 +39,17 @@ export class AnalyticsService {
   private heartbeatTimer: ReturnType<typeof setInterval>
     | null = null;
 
+  private readonly scrollThresholds = [
+    25, 50, 75, 100
+  ];
+
+  private reachedScrollDepths = new Set<number>();
+
+  private scrollPageUrl: string | null = null;
+
+  private scrollTimer:
+    ReturnType<typeof setTimeout> | null = null;
+
   getOnlineVisitors() {
 
     return this.http.get<AnalyticsOnlineResponse>(
@@ -81,6 +92,21 @@ export class AnalyticsService {
       tracking.productStartedAt =
         performance.now();
     }
+  }
+
+  trackButtonClick(
+    buttonId: string,
+    productId: number | null = null
+  ): void {
+
+    this.trackEvent(
+      'button_click',
+      undefined,
+      productId,
+      {
+        button_id: buttonId
+      }
+    );
   }
 
   startPageTracking(pageUrl: string): void {
@@ -227,6 +253,134 @@ export class AnalyticsService {
       'pageshow',
       this.handlePageShow
     );
+  }
+
+  startScrollTracking(pageUrl: string): void {
+
+    if (!this.isBrowser) {
+      return;
+    }
+
+    this.stopScrollTracking();
+
+    if (
+      pageUrl !== '/home' &&
+      !pageUrl.startsWith('/home/')
+    ) {
+      return;
+    }
+
+    this.scrollPageUrl = pageUrl;
+
+    this.reachedScrollDepths.clear();
+
+    window.addEventListener(
+      'scroll',
+      this.handleScroll,
+      { passive: true }
+    );
+  }
+
+  stopScrollTracking(): void {
+
+    if (!this.isBrowser) {
+      return;
+    }
+
+    window.removeEventListener(
+      'scroll',
+      this.handleScroll
+    );
+
+    if (this.scrollTimer !== null) {
+
+      clearTimeout(this.scrollTimer);
+
+      this.scrollTimer = null;
+    }
+
+    this.scrollPageUrl = null;
+
+    this.reachedScrollDepths.clear();
+  }
+
+  private handleScroll = (): void => {
+
+    if (this.scrollTimer !== null) {
+      return;
+    }
+
+    this.scrollTimer = setTimeout(() => {
+
+      this.scrollTimer = null;
+
+      this.checkScrollDepth();
+
+    }, 150);
+  };
+
+  private checkScrollDepth(): void {
+
+    if (
+      !this.isBrowser ||
+      !this.scrollPageUrl ||
+      document.visibilityState !== 'visible'
+    ) {
+      return;
+    }
+
+    const scrollTop = window.scrollY;
+
+    const viewportHeight = window.innerHeight;
+
+    const documentHeight = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    );
+
+    const scrollableHeight =
+      documentHeight - viewportHeight;
+
+    // Сторінка не потребує прокручування
+    if (scrollableHeight <= 0) {
+      return;
+    }
+
+    const depth = Math.min(
+      100,
+      Math.max(
+        0,
+        (scrollTop / scrollableHeight) * 100
+      )
+    );
+
+    const reachedBottom =
+      scrollTop + viewportHeight >=
+      documentHeight - 2;
+
+    const depthPercent = reachedBottom
+      ? 100
+      : Math.floor(depth);
+
+    for (const threshold of this.scrollThresholds) {
+
+      if (
+        depthPercent >= threshold &&
+        !this.reachedScrollDepths.has(threshold)
+      ) {
+
+        this.reachedScrollDepths.add(threshold);
+
+        this.trackEvent(
+          'scroll_depth',
+          this.scrollPageUrl,
+          this.currentPageTracking?.productId ?? null,
+          {
+            depth_percent: threshold
+          }
+        );
+      }
+    }
   }
 
   private handlePageShow = (

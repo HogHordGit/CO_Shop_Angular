@@ -3,6 +3,7 @@ import { AdminPanelService } from '../../shared/services/admin-panel.service';
 import { adminPanelClothesURL } from '../../shared/DbLinks/UrlLinks';
 import { ClothesInterface } from '../../shared/types/admin-panel-clothes.interface';
 import { CommonModule } from '@angular/common';
+import { AnalyticsClickDirective } from '../../shared/directives/analytics-click.directive';
 
 import {
   RouterLink,
@@ -17,7 +18,8 @@ import { takeUntilDestroyed } from
   imports: [
     CommonModule,
     RouterLink,
-    RouterLinkActive
+    RouterLinkActive,
+    AnalyticsClickDirective
   ],
   templateUrl: './site-content.component.html',
   standalone: true,
