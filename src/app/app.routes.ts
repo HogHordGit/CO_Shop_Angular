@@ -8,6 +8,7 @@ import {SiteContentComponent} from './main-site/site-content/site-content.compon
 import {AdminLoginComponent} from './admin-panel/admin-login/admin-login.component';
 import {AuthGuard} from './shared/guards/auth.guard';
 import {SiteDetailComponent} from './main-site/site-detail/site-detail.component';
+import { AdminAnalyticsComponent } from './admin-panel/admin-analytics/admin-analytics.component';
 
 export const routes: Routes = [
   { path: "home", redirectTo: "home/main-site", pathMatch: "full"},
@@ -30,6 +31,7 @@ export const routes: Routes = [
       { path: 'admins', component: AdminListComponent },
       { path: 'users', component: AdminUsersComponent },
       { path: 'clothes', component: AdminClothesComponent },
+      { path: 'analytics', component: AdminAnalyticsComponent},
       { path: '', redirectTo: 'admins', pathMatch: 'full' }, // /admin-panel -> /admin-panel/admins
     ]
   },
