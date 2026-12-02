@@ -8,3 +8,4 @@ export const userLogURL: String = "/api/v1/user-login";
 export const analyticsEventURL: string = '/api/v1/analytics/event';
 export const analyticsOnlineURL: string = '/api/v1/analytics/online';
 export const adminAnalyticsURL: string = '/api/v1/analytics';
+export const aiChatURL: string = '/api/v1/ai/chat';

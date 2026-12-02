@@ -6,9 +6,10 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import {provideHttpClient} from '@angular/common/http';
 import {provideAnimationsAsync} from '@angular/platform-browser/animations/async';
 import { provideCharts, withDefaultRegisterables} from 'ng2-charts';
+import { provideMarkdown } from 'ngx-markdown';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideCharts(withDefaultRegisterables()),provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), provideClientHydration(withEventReplay()),
+  providers: [provideMarkdown(),provideCharts(withDefaultRegisterables()),provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), provideClientHydration(withEventReplay()),
     provideAnimationsAsync(),
     provideHttpClient()
   ]
